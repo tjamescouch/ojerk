@@ -12,7 +12,7 @@ Playback may synthesize detail the latents do not store. Latents become an edit 
 
 **Generative upscaling and interpolation.** Optional playback models may raise spatial size or invent in-between frames. They are not required to play the file. When they run, the player marks the output as generative. A conformance fixture with synthesis disabled must match L2 decode.
 
-**Latent-space editing and search.** Seek by content uses a declared embedding of GOP key latents. Splice concatenates GOP ranges. Blend interpolates latents, then decodes. These operations write a new `.ojerk` or drive the player; they do not execute code from the file.
+**Latent-space editing and search.** Seek by content uses a declared embedding of GOP key latents. Splice concatenates GOP ranges. Blend interpolates latents, then decodes. These operations write a new `.osnap` or drive the player; they do not execute code from the file.
 
 **Distributed encode and decode.** [ocompute](https://github.com/tjamescouch/ocompute) may place encode or decode stages on CPU, Metal, CUDA, or a browser ring. Every distributed decode can be checked against [reference-decoder](../components/reference-decoder.md). The Witness is AGREE, DISAGREE, or unverified. Exact bit match is required of the reference path; accelerator paths meet a declared numeric tolerance.
 

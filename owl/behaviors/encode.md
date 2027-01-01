@@ -1,6 +1,6 @@
 # encode
 
-Turn a clip into a levelled `.ojerk` file.
+Turn a clip into a levelled `.osnap` file.
 
 `[not-implemented: specification only; implementation follows spec review]`
 

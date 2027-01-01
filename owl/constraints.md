@@ -2,9 +2,9 @@
 
 ## packaging and security
 
-> An `.ojerk` file is data. It must not contain JavaScript, HTML, WebAssembly, or any other executable decoder. Playback is performed only by a fixed trusted player that the user opened on purpose.
+> An `.osnap` file is data. It must not contain JavaScript, HTML, WebAssembly, or any other executable decoder. Playback is performed only by a fixed trusted player that the user opened on purpose.
 
-- refuse a file whose magic is not `OJERK\r\n\x1a\n`
+- refuse a file whose magic is not `OSNAP\r\n\x1a\n`
 - refuse an unknown container `version` or a `level` above the reader’s level
 - refuse an unknown `model_id` unless the model block’s content hash matches weights the player already trusts
 - never `eval` file bytes, never insert file bytes as script, never compile file bytes as WASM
@@ -39,9 +39,9 @@
 - the reference packer, unpacker and decoder are pure functions; I/O, GPU and ffmpeg stay at the edges
 - the browser player is plain ES modules and HTML, no bundler required
 - Python 3.10 or later for the reference tools
-- ffmpeg is used to read ordinary video and to make the H.264 comparison; it is not required to play `.ojerk`
+- ffmpeg is used to read ordinary video and to make the H.264 comparison; it is not required to play `.osnap`
 
 ## naming
 
-- the project, package, magic and extension use `ojerk` / `.ojerk`
+- the project, package, magic and extension use `osnap` / `.osnap`
 - `model_id` strings are stable once published; a new decoder is a new id

@@ -1,6 +1,6 @@
 # player
 
-Fixed trusted browser player that opens a data-only `.ojerk` file and paints frames to a canvas.
+Fixed trusted browser player that opens a data-only `.osnap` file and paints frames to a canvas.
 
 `[not-implemented: specification only; implementation follows spec review]`
 
@@ -13,7 +13,7 @@ Fixed trusted browser player that opens a data-only `.ojerk` file and paints fra
 
 ## Capabilities
 
-- open a local or fetched `.ojerk` file
+- open a local or fetched `.osnap` file
 - refuse files that fail [container](container.md) checks or the packaging rule
 - decode with WebGPU when the browser offers it
 - fall back to CPU at L0; add WASM as a player-shipped fallback when that build exists
@@ -36,7 +36,7 @@ Fixed trusted browser player that opens a data-only `.ojerk` file and paints fra
 
 ## Security model
 
-The threat is a video file that executes. Browsers already treat `.js` and HTML as programs. If `.ojerk` were JavaScript, every open would be a code load. The player is therefore a separate, trusted program. The file supplies numbers. The player supplies the only decoder. Unknown model ids are refused so a file cannot point the player at a surprise architecture. Tensor sizes are taken from the header and bounded before allocation so a hostile header cannot ask for an unbounded buffer.
+The threat is a video file that executes. Browsers already treat `.js` and HTML as programs. If `.osnap` were JavaScript, every open would be a code load. The player is therefore a separate, trusted program. The file supplies numbers. The player supplies the only decoder. Unknown model ids are refused so a file cannot point the player at a surprise architecture. Tensor sizes are taken from the header and bounded before allocation so a hostile header cannot ask for an unbounded buffer.
 
 Weights can still be adversarial inputs: they can make ugly pictures. That is accepted. Arbitrary script is not.
 

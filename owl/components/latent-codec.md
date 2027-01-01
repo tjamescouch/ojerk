@@ -33,7 +33,7 @@ L0 stores `z_q[t]` for every frame `t`. The float latent is `z_q * scale`.
 - dequantized latents equal `int8 * scale`
 - GOP chunks in L0 are independently decodable given the model block
 - reconstruction quality is measured, not assumed: PSNR and SSIM against the source frames
-- bits per pixel counts the whole `.ojerk` file, including weights, unless a record says that weights were excluded and why
+- bits per pixel counts the whole `.osnap` file, including weights, unless a record says that weights were excluded and why
 
 ## Training, when implementation starts
 

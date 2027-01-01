@@ -1,6 +1,6 @@
 # playback
 
-Open a data-only `.ojerk` file in the trusted player and paint frames.
+Open a data-only `.osnap` file in the trusted player and paint frames.
 
 `[not-implemented: specification only; implementation follows spec review]`
 
@@ -18,5 +18,5 @@ Open a data-only `.ojerk` file in the trusted player and paint frames.
 - **Checksum mismatch:** stop; show that the file is corrupt.
 - **Unknown model:** stop; name the `model_id`.
 - **WebGPU missing:** use WASM if the player ships it, else CPU.
-- **File is JavaScript or HTML:** it is not an `.ojerk` file; refuse.
+- **File is JavaScript or HTML:** it is not an `.osnap` file; refuse.
 - **Level too high:** refuse; say which level the player implements.

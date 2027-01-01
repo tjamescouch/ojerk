@@ -1,6 +1,6 @@
-# ojerk
+# osnap
 
-A browser-native video format that stores pictures as variational-autoencoder latents, models each GOP’s latent trajectory by its derivatives through jerk, and plays from a data-only `.ojerk` file in a fixed trusted player.
+A browser-native video format that stores pictures as variational-autoencoder latents, models each GOP’s latent trajectory by its derivatives through jerk, and plays from a data-only `.osnap` file in a fixed trusted player.
 
 The name is jerk, the third derivative of position. In this codec that is literal: a GOP carries a keyframe latent and the velocity, acceleration and jerk of the latent path, and stores a residual only where that motion model fails. The ambition is staged. A reader of this spec can stop at any level and still have a complete, testable system.
 
@@ -12,7 +12,7 @@ Build and test in this order. Each level is independently implementable and test
 
 | Level | Name | Difficulty and risk | Depends on | Done when |
 |---|---|---|---|---|
-| [L0](levels/l0-core.md) | Core container and per-frame VAE | Moderate difficulty, medium risk: a tiny VAE may lose to H.264 on rate–distortion, and that loss must be reported rather than hidden | nothing | A data-only `.ojerk` round-trips, a reference decoder reconstructs frames, a trusted browser player paints them, and a matched-size H.264 comparison is recorded |
+| [L0](levels/l0-core.md) | Core container and per-frame VAE | Moderate difficulty, medium risk: a tiny VAE may lose to H.264 on rate–distortion, and that loss must be reported rather than hidden | nothing | A data-only `.osnap` round-trips, a reference decoder reconstructs frames, a trusted browser player paints them, and a matched-size H.264 comparison is recorded |
 | [L1](levels/l1-temporal.md) | Temporal jerk model | High difficulty, high risk: VAE latents may not be smooth enough for a cubic model to beat storing every frame | L0 | GOPs store key latents plus velocity, acceleration and jerk; residuals appear only where the model misses; seek still lands on a GOP; size and PSNR against the L0 encoding of the same clip are recorded, including a loss if that is what the numbers show |
 | [L2](levels/l2-scalable.md) | Scalable layers and streaming | High difficulty, medium-high risk: progressive layers and in-file bitrate tiers can fight the jerk model if the dependency graph is wrong | L1 | A coarse preview decodes from a prefix of the file, refinement is monotonic as bytes arrive, one file carries more than one bitrate tier, and a Range request can fetch one GOP |
 | [L3](levels/l3-generative.md) | Generative playback, editing, fabric decode, volumetric points | Very high difficulty, high risk: generative frames can invent detail, distributed decode can silently diverge, and volumetric latents are still a research surface | L2 | Optional generative upscaling and interpolation are flagged and bounded; latent splice, blend and content-seek work on declared fixtures; an ocompute Witness can AGREE or DISAGREE a decode against the reference; 3D extension points parse and refuse cleanly when unused |
@@ -21,7 +21,7 @@ An L0 reader refuses a file whose level is above 0. An L1 reader accepts levels 
 
 ## Components
 
-- [container](components/container.md) — binary `.ojerk` layout, versioning, GOP index, audio placeholder, checksums
+- [container](components/container.md) — binary `.osnap` layout, versioning, GOP index, audio placeholder, checksums
 - [model-block](components/model-block.md) — versioned decoder identity and weights; content-addressed and multi-size from L2
 - [latent-codec](components/latent-codec.md) — per-frame VAE latents, quantization, GOP chunks
 - [jerk-model](components/jerk-model.md) — keyframe latents and Taylor terms through jerk, residuals where the model fails
@@ -35,7 +35,7 @@ An L0 reader refuses a file whose level is above 0. An L1 reader accepts levels 
 
 ## Behaviors
 
-- [encode](behaviors/encode.md) — from frames to a levelled `.ojerk` file
+- [encode](behaviors/encode.md) — from frames to a levelled `.osnap` file
 - [playback](behaviors/playback.md) — open, decode, paint, and refuse
 - [seeking](behaviors/seeking.md) — random access by frame, and later by content
 - [progressive-decode](behaviors/progressive-decode.md) — preview first, refine as bytes arrive
@@ -51,6 +51,6 @@ The owner asked whether the file could be `.js`. It could play, and it is the wr
 
 A `.js` or HTML-wrapped video is a program. Opening it runs whatever the file contains. Base64 inflates the payload by one third. A JavaScript engine must parse the whole source before the first frame. Seeking and HTTP Range requests do not apply to a script. The decoder would be copied into every file.
 
-An `.ojerk` file is data: header, model identity, weights, latents, index, checksums. The decoder is a fixed player the user chose to open, the way a browser’s H.264 decoder is the codec for `.mp4`. Weights travel with the file so playback needs no codec install. Code does not. [container](components/container.md) and [player](components/player.md) carry this rule. [constraints.md](constraints.md) states it as a blockquote.
+An `.osnap` file is data: header, model identity, weights, latents, index, checksums. The decoder is a fixed player the user chose to open, the way a browser’s H.264 decoder is the codec for `.mp4`. Weights travel with the file so playback needs no codec install. Code does not. [container](components/container.md) and [player](components/player.md) carry this rule. [constraints.md](constraints.md) states it as a blockquote.
 
 “Self-contained” here means the bits required to turn latents into frames travel with the file. It does not mean the file is the player.

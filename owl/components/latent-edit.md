@@ -24,7 +24,7 @@ L3 operations on latents: seek by content, splice GOP ranges, and blend in laten
 ## Invariants
 
 - splice and blend refuse mismatched `model_id` or latent shape
-- edited files remain data-only `.ojerk` files
+- edited files remain data-only `.osnap` files
 - content seek returns a frame index that [seeking](../behaviors/seeking.md) can open
 - blend happens in latent space, then the ordinary decoder paints; it does not average RGB as the definition of blend
 

@@ -20,7 +20,7 @@ Exit: all of L0-1 through L0-12 hold.
 - **L0-8.** With WebGPU disabled, the CPU fallback still paints the L0 fixture.
 - **L0-9.** The player refuses a file whose bytes are JavaScript, and does not execute them.
 - **L0-10.** An unknown `model_id` is refused.
-- **L0-11.** On a declared clip, the suite records `.ojerk` size, H.264 size at matched bytes, PSNR, SSIM and bits per pixel for both. No win is claimed unless the numbers show it.
+- **L0-11.** On a declared clip, the suite records `.osnap` size, H.264 size at matched bytes, PSNR, SSIM and bits per pixel for both. No win is claimed unless the numbers show it.
 - **L0-12.** The file contains no WASM, JS, or HTML decoder payload.
 
 ## L1

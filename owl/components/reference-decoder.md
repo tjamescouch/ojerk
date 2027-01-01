@@ -1,6 +1,6 @@
 # reference-decoder
 
-Deterministic CPU decode from an unpacked `.ojerk` file to RGB frames, used as the referee for every other decode path.
+Deterministic CPU decode from an unpacked `.osnap` file to RGB frames, used as the referee for every other decode path.
 
 `[not-implemented: specification only; implementation follows spec review]`
 

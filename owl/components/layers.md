@@ -1,6 +1,6 @@
 # layers
 
-L2 spatial and temporal layers, nested bitrate tiers, and progressive refinement inside one `.ojerk` file.
+L2 spatial and temporal layers, nested bitrate tiers, and progressive refinement inside one `.osnap` file.
 
 `[not-implemented: specification only; L2 follows L1]`
 

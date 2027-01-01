@@ -1,6 +1,6 @@
 # L0 core container and per-frame VAE
 
-The first complete codec: a data-only `.ojerk` file, a per-frame variational autoencoder, a deterministic reference decoder, and a trusted browser player.
+The first complete codec: a data-only `.osnap` file, a per-frame variational autoencoder, a deterministic reference decoder, and a trusted browser player.
 
 **Difficulty and risk.** Moderate difficulty, medium risk: a tiny VAE may lose to H.264 on rate–distortion, and that loss must be reported rather than hidden.
 

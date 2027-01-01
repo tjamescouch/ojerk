@@ -1,6 +1,6 @@
-# ojerk
+# osnap
 
-A video format: VAE latents in a data-only `.ojerk` container, played by a fixed trusted browser player. The codec’s temporal model stores latent derivatives through jerk.
+A video format: VAE latents in a data-only `.osnap` container, played by a fixed trusted browser player. The codec’s temporal model stores latent derivatives through jerk.
 
 This repository currently holds the [OWL specification](owl/product.md) only. Implementation follows spec review.
 

@@ -36,7 +36,7 @@ L1 motion model: a GOP stores a keyframe latent and the velocity, acceleration a
 
 ## Why this is the codec’s signature
 
-Pixel-space codecs predict from neighbouring blocks and frames. ojerk predicts in latent space with an explicit kinematic model. Constant latents cost `z0`. Linear drift adds `v`. Smooth ease-in adds `a`. A change in acceleration adds `j`. Anything the cubic cannot say becomes a residual. The name of the project is that last stored derivative.
+Pixel-space codecs predict from neighbouring blocks and frames. osnap predicts in latent space with an explicit kinematic model. Constant latents cost `z0`. Linear drift adds `v`. Smooth ease-in adds `a`. A change in acceleration adds `j`. Anything the cubic cannot say becomes a residual. The name of the project is the next derivative, snap, which the cubic leaves to the residual.
 
 ## Open questions
 

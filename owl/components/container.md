@@ -1,12 +1,12 @@
 # container
 
-Binary `.ojerk` layout: preamble, header, model block, GOP index, latent chunks, audio placeholder, and CRC-32 checksums.
+Binary `.osnap` layout: preamble, header, model block, GOP index, latent chunks, audio placeholder, and CRC-32 checksums.
 
 `[not-implemented: specification only; implementation follows spec review]`
 
 ## State
 
-- magic `OJERK\r\n\x1a\n` (8 bytes). The `\r\n\x1a\n` trailer is the PNG trap: a file rewritten as text will not match
+- magic `OSNAP\r\n\x1a\n` (8 bytes). The `\r\n\x1a\n` trailer is the PNG trap: a file rewritten as text will not match
 - `version` `u16`, starting at 1
 - `level` `u8`, 0 to 3
 - `flags` `u8`, bit 0 set when the audio placeholder is non-empty
