@@ -41,6 +41,10 @@ An L0 reader refuses a file whose level is above 0. An L1 reader accepts levels 
 - [progressive-decode](behaviors/progressive-decode.md) — preview first, refine as bytes arrive
 - [conformance](behaviors/conformance.md) — the claims each level must pass, written as tests
 
+## Tasks
+
+See [tasks.md](tasks.md) — one-PR slices, L0 playback first, volumetric last. Every task is UNVERIFIED and not started.
+
 ## Constraints
 
 See [constraints.md](constraints.md).
